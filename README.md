@@ -1,0 +1,145 @@
+# SpendWise
+
+**Track Smart. Spend Better.**
+
+![SpendWise wallet logo](frontend/public/assets/spendwise-logo.svg)
+
+SpendWise is a simple MERN expense tracker for recording income and expenses, organizing transactions by category, and monitoring your current balance.
+
+It can be used to track personal or business income and expenses, helping reduce reliance on handwritten records.
+
+## Features
+
+- Dashboard with total income, total expenses, and current balance
+- Create, edit, and delete transactions
+- Transaction history with title, amount, category, type, and date
+- Required-field, positive-amount, transaction-type, and date validation
+- Responsive layout with visible API error messages
+
+## Technologies
+
+- MongoDB and Mongoose
+- Node.js and Express
+- React and Vite
+- Axios
+- CSS
+
+## Project structure
+
+```text
+SpendWise/
+├── backend/
+│   ├── models/                 # Mongoose transaction schema
+│   ├── routes/                 # Transaction CRUD API
+│   ├── utils/                  # Input validation and tests
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
+│   └── server.js
+├── frontend/
+│   ├── public/assets/          # SpendWise logo
+│   ├── src/
+│   │   ├── api/                # Axios API calls
+│   │   ├── components/         # Summary, form, and history
+│   │   ├── App.jsx
+│   │   └── styles.css
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+├── project-workflow/
+│   ├── 01-project-plan.md
+│   ├── 02-development-log.md
+│   ├── 03-code0-usage.md
+│   ├── 04-testing-report.md
+│   └── 05-verification-checklist.md
+└── README.md
+```
+
+## Requirements
+
+- Node.js 20.19 or newer with npm
+- MongoDB running locally, or a MongoDB connection URI you can access
+
+## Installation
+
+Open two terminals from the project root.
+
+### Backend and MongoDB configuration
+
+```powershell
+cd backend
+npm.cmd install
+Copy-Item .env.example .env
+```
+
+Edit `backend/.env` and set `MONGODB_URI` to your own MongoDB connection string. For a local MongoDB server, the example value is:
+
+```text
+MONGODB_URI=mongodb://127.0.0.1:27017/spendwise
+```
+
+Keep `.env` private; do not commit or share credentials.
+
+Start the API from the `backend/` directory:
+
+```powershell
+npm.cmd run dev
+```
+
+The API uses port `5000` by default. Its health check is at `http://localhost:5000/api/health`.
+
+### Frontend
+
+In the second terminal:
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Open the local URL printed by Vite (by default `http://localhost:5173`). The frontend calls `http://localhost:5000/api` by default. To use a different API base URL, create `frontend/.env` with:
+
+```text
+VITE_API_URL=http://localhost:5000/api
+```
+
+## Available commands
+
+Run these commands from their respective directories:
+
+| Directory | Command | Purpose |
+|---|---|---|
+| `backend/` | `npm.cmd run dev` | Start the API with automatic restart |
+| `backend/` | `npm.cmd start` | Start the API |
+| `backend/` | `npm.cmd test` | Run backend validation and route tests |
+| `frontend/` | `npm.cmd run dev` | Start the Vite development server |
+| `frontend/` | `npm.cmd run build` | Create the frontend production build |
+
+## API endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/transactions` | List transactions |
+| POST | `/api/transactions` | Create a transaction |
+| PUT | `/api/transactions/:id` | Update a transaction |
+| DELETE | `/api/transactions/:id` | Delete a transaction |
+
+Transactions use `title`, `amount`, `type` (`income` or `expense`), `category`, and `date`.
+
+## Screenshots
+
+Add your own screenshots after running and verifying the application:
+
+- **Dashboard:** `![SpendWise dashboard](project-workflow/evidence/dashboard.png)`
+- **Transaction history:** `![SpendWise transaction history](project-workflow/evidence/transaction-history.png)`
+
+The evidence folder and screenshots are placeholders; no application screenshots are included yet.
+
+## Code0 contribution
+
+The Code0 activities have **not** been performed on your behalf. The guide in [`project-workflow/03-code0-usage.md`](project-workflow/03-code0-usage.md) contains four suggested activities, prompts, verification steps, and blank result templates. Complete the activities yourself using the Code0 VS Code extension, capture genuine evidence, and then fill in the activity results. Do not report unperformed activities as completed.
+
+## Verification status
+
+Automated checks and manual MongoDB/browser checks must be run in your environment. See [`project-workflow/04-testing-report.md`](project-workflow/04-testing-report.md) for the actual recorded status; do not treat pending checks as passing.
