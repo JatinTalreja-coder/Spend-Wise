@@ -1,124 +1,191 @@
-# Code0 Usage Guide
+## Activity 1 – Backend Validation and Error Handling Review
 
-## What this documentation means
+**Prompt:**
+I am working on a MERN Expense Tracker project called SpendWise.
 
-This log is for recording development activities where you personally used the Code0 VS Code extension. It should describe what you asked Code0, what it actually helped with, and how you checked the result yourself. The activities and prompts below are suggestions only; their results are intentionally blank until you perform them.
+I want to improve the backend validation and error handling of my application.
 
-## What to do first
+Help me identify common validation problems in an expense tracker API, such as:
 
-1. Open this SpendWise project folder in VS Code and install/enable the Code0 extension from [its Visual Studio Marketplace page](https://marketplace.visualstudio.com/items?itemName=frigga.code0).
-2. Start with **Activity 1** below. Open Code0 in VS Code and paste the prompt as written (or adjust it to match your actual request).
-3. Capture a screenshot showing your prompt and Code0's response. Save it in your own evidence folder (for example `project-workflow/evidence/`) and note its filename below. Do not include secrets such as `.env` values.
-4. Apply or create only the changes you understand. Review the changed files, run the independent checks listed for that activity, and record the real outcome—including any corrections or failures.
-5. Repeat for the other activities. Do not fill in assistance, verification, or outcomes before you actually do the work.
+1. Empty transaction titles.
+2. Missing transaction amounts.
+3. Negative or invalid amounts.
+4. Invalid transaction types (Income or Expense).
+5. Missing categories.
+6. Invalid transaction IDs.
 
-## Suggested activities
+Suggest simple and beginner-friendly improvements for handling these cases in an Express.js backend.
 
-### Activity 1: Initial project structure and backend setup
+Do not rebuild my application or introduce unnecessary dependencies.
 
-**Prompt to paste into Code0**
+Do not overwrite existing files without showing me the proposed changes first.
 
-> I am learning the MERN stack. Inspect the existing SpendWise workspace and explain its current folder structure, especially the backend package, server entry point, MongoDB setup, routes, and model. Check whether the backend setup is complete. Do not overwrite existing files or create duplicates. If a specific setup step is missing, show the smallest beginner-friendly change; otherwise explain how to start the existing API and what I should verify myself. Do not add authentication or unrelated dependencies.
+Explain each suggested improvement and how I can test it independently.
 
-**Verify independently**
+**Objective:**
 
-- Compare Code0's explanation or suggestions with the existing backend before accepting any changes.
-- Run `npm.cmd install` and `npm.cmd run dev` from `backend/` in PowerShell.
-- Visit `http://localhost:5000/api/health` and confirm the response is `{ "status": "ok" }`.
-- Review `package.json` and confirm no unrelated dependencies were introduced.
+To review the existing SpendWise backend validation and error-handling functionality and identify possible improvements.
 
-**Activity results — leave blank until completed**
+**Code0 Assistance:**
 
-- Activity name:
-- Objective:
-- Prompt given to Code0:
-- Code0 assistance received:
-- Independent verification:
-- Final outcome:
-- Evidence filename(s):
+Code0 inspected the existing backend files, including the transaction validation utility, transaction routes and Express server.
 
-### Activity 2: Express API development
+It identified existing validation mechanisms and suggested improvements for:
 
-**Prompt to paste into Code0**
+- Missing transaction amount messages.
+- Invalid amount data types.
+- Transaction type validation.
+- MongoDB validation error handling.
+- Invalid transaction ID handling.
 
-> Help me implement or review the SpendWise Express transaction API in `backend/routes/transactions.js`. It should provide GET, POST, PUT, and DELETE routes for transactions, return clear JSON errors, validate required fields and positive amounts, and avoid changing unrelated files. Explain the route flow in beginner-friendly language and do not claim the API works unless it has been tested.
+Code0 provided recommendations without modifying existing files.
 
-**Verify independently**
+**Outcome:**
 
-- Review every route and the validation messages.
-- Start the backend with MongoDB configured, then use an API client to test list, create, edit, and delete.
-- Try a missing title, zero/negative amount, invalid type, and malformed ID; record the actual status and message for each.
-- Capture the Code0 prompt/response and your own test results without exposing database credentials.
+Code0 successfully reviewed the existing backend and provided recommendations for improving input validation and error handling. No source files were modified during this activity.
 
-**Activity results — leave blank until completed**
+**Independent Verification:**
 
-- Activity name:
-- Objective:
-- Prompt given to Code0:
-- Code0 assistance received:
-- Independent verification:
-- Final outcome:
-- Evidence filename(s):
+After reviewing Code0's recommendations, I independently ran the existing backend tests using the following commands:
 
-### Activity 3: MongoDB connection and transaction model
-
-**Prompt to paste into Code0**
-
-> Explain how SpendWise connects to MongoDB with Mongoose and review `backend/models/Transaction.js` and `backend/server.js`. Check that the transaction schema represents title, positive amount, income/expense type, category, and date. Suggest only necessary fixes, do not expose or invent credentials, and explain how I can verify the connection locally using my own MongoDB URI.
-
-**Verify independently**
-
-- Check the schema fields and constraints against the application requirements.
-- Put your own local connection string in an untracked `backend/.env`; never paste the real value into a screenshot or this log.
-- Start the API and confirm the terminal reports a MongoDB connection; verify records persist after an API restart.
-- Confirm `.env` is not included in evidence or shared output.
-
-**Activity results — leave blank until completed**
-
-- Activity name:
-- Objective:
-- Prompt given to Code0:
-- Code0 assistance received:
-- Independent verification:
-- Final outcome:
-- Evidence filename(s):
-
-### Activity 4: React frontend and API integration
-
-**Prompt to paste into Code0**
-
-> Help me understand the SpendWise React dashboard and its Axios transaction API integration. Review `frontend/src/App.jsx`, `frontend/src/components/`, and `frontend/src/api/transactions.js`. Check whether the UI supports adding, editing, deleting, and displaying transactions and handles API errors. Suggest small, beginner-friendly fixes only; do not add authentication, state-management libraries, or unrelated features.
-
-**Verify independently**
-
-- Run the backend and frontend and use the UI to add, edit, and delete a transaction.
-- Refresh the page and confirm the transaction list and income/expense/balance totals match the stored records.
-- Stop the API temporarily and confirm the UI shows an error rather than silently pretending the request succeeded.
-- Check the mobile layout at a narrow viewport and capture the actual UI and Code0 evidence separately.
-
-**Activity results — leave blank until completed**
-
-- Activity name:
-- Objective:
-- Prompt given to Code0:
-- Code0 assistance received:
-- Independent verification:
-- Final outcome:
-- Evidence filename(s):
-
-## Reusable activity documentation template
-
-Copy this block for each activity after you complete it:
-
-```text
-1. Activity name:
-2. Objective:
-3. Prompt given to Code0:
-4. Code0 assistance received:
-5. Independent verification:
-6. Final outcome:
-Evidence filename(s):
-Date completed:
+```powershell
+node --test utils/validateTransaction.test.js
+npm.cmd test
 ```
 
-Keep the prompt and outcome authentic. If Code0's suggestion did not work or required changes, record that honestly.
+**Test Results:**
+
+- Transaction validation tests: 3 passed, 0 failed.
+- Complete backend test suite: 4 passed, 0 failed.
+- All existing automated tests completed successfully.
+
+**Outcome:**
+The existing backend validation and health-check tests passed successfully. Code0's additional recommendations remain suggestions for possible future improvements. No source files were modified during the Code0 review activity.
+
+## Activity 2 – MongoDB Schema Validation Review
+
+**Prompt:**
+I am developing SpendWise, a MERN Expense Tracker using MongoDB and Mongoose.
+
+Help me review the validation requirements for my existing Transaction database model.
+
+The transaction contains:
+
+- Title
+- Amount
+- Type
+- Category
+- Date
+
+Suggest appropriate Mongoose validation rules for these fields.
+
+Check that:
+
+- Amount must be positive.
+- Transaction type only accepts Income or Expense.
+- Required fields cannot be empty.
+- Date must be valid.
+
+Keep the implementation simple and beginner-friendly.
+
+Do not rebuild the existing database or modify unrelated files. Show proposed changes before applying them.
+
+Explain how I can independently verify the validation rules.
+
+**Objective:**
+
+To review the existing Mongoose Transaction model and verify that appropriate validation rules are applied to transaction fields.
+
+**Code0 Assistance:**
+
+Code0 reviewed `backend/models/Transaction.js` and identified that the existing schema already includes:
+
+- Required validation for all five fields.
+- Trimming for title and category.
+- Positive amount validation (minimum 0.01).
+- Enum validation for income and expense.
+- Date validation through Mongoose's Date type.
+
+Code0 recommended keeping the existing implementation without unnecessary changes.
+
+**Outcome:**
+
+Code0 reviewed the existing Transaction model and confirmed that the requested validation rules are already implemented. No source files were modified during this activity.
+
+**Independent Verification:**
+
+I independently tested the Mongoose Transaction model using Node.js without saving any documents to MongoDB.
+
+Test results:
+
+- A valid transaction with an amount of 100 passed validation successfully.
+- An invalid transaction with an amount of -10 was rejected.
+- Mongoose returned the expected validation error: "Amount must be greater than zero."
+
+**Outcome:**
+
+The existing Mongoose schema validation was successfully verified using valid and invalid transaction data. All tested cases behaved as expected. No source files or database records were modified.
+
+## Activity 3 – React Frontend Validation and Error Handling Review
+
+**Prompt:**
+I am developing SpendWise, a MERN Expense Tracker using React and Axios.
+
+Help me review the transaction form's frontend validation and error handling.
+
+I want:
+
+1. Required field validation.
+2. Positive amount validation.
+3. Clear error messages.
+4. A success message after adding a transaction.
+5. Proper handling when the backend API is unavailable.
+6. Simple loading feedback while submitting a transaction.
+
+Keep the existing design and functionality intact.
+
+Avoid unnecessary dependencies and complicated code.
+
+Show the proposed changes before applying them and explain how I can test each improvement independently.
+
+Do not modify files until I approve the proposed changes.
+
+**Objective:**
+
+To review the frontend transaction form and identify improvements in input validation, error handling and user feedback.
+
+**Code0 Assistance:**
+
+Code0 reviewed `frontend/src/components/TransactionForm.jsx`.
+
+It identified that the existing form already supports:
+
+- Required field validation.
+- Positive amount validation.
+- API error messages.
+- Success notification after adding a transaction.
+- Loading feedback using a disabled "Saving..." button.
+
+Code0 suggested improving validation messages by providing separate messages for missing title, category and date.
+
+It also clarified that the existing Retry button reloads transactions rather than resubmitting a failed transaction.
+
+No files were modified during the review.
+
+**Outcome:**
+
+Code0 reviewed the React transaction form and identified one minor usability improvement while confirming that most requested features already exist.
+
+**Independent Verification:**
+
+I manually tested the transaction form in the browser.
+
+Test results:
+
+- Empty category and date fields were rejected by browser validation.
+- An amount of 0 and negative amounts were rejected because the minimum amount is 0.01.
+- The existing frontend validation successfully prevented invalid input.
+
+The browser displayed its built-in validation messages for these cases.
+
+Further testing of success notifications, API error handling and loading feedback is documented separately.
