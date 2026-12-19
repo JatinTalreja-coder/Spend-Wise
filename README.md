@@ -193,14 +193,20 @@ These are placeholders only; no screenshots have been captured or added yet.
 
 ## Code0 contribution
 
-Three Code0 review activities have been completed and documented in [`project-workflow/03-code0-usage.md`](project-workflow/03-code0-usage.md):
+Three Code0 review activities are documented in [`project-workflow/03-code0-usage.md`](project-workflow/03-code0-usage.md):
 
 1. Backend validation and error handling review.
 2. MongoDB Mongoose schema validation review.
 3. React frontend validation and error handling review.
 
-These were review-only activities. Code0 did not modify application source files. The activity guide distinguishes completed checks from checks that have not yet been performed. No Code0 screenshots have been added.
+In all three activities, Code0 reviewed the existing code and provided findings or recommendations. These were review-only activities; Code0 did not modify source files.
 
 ## Verification status
 
-The backend tests and frontend production build pass. Docker Compose configuration and image builds succeeded; the running backend connected to MongoDB, and the frontend and proxied API responded successfully. Specific browser form checks are recorded in [`project-workflow/04-testing-report.md`](project-workflow/04-testing-report.md). Full browser CRUD, API-unavailable behavior, mobile layout, and MongoDB data persistence across container recreation have not been verified.
+- Backend tests: 4 passed, 0 failed.
+- Mongoose amount validation: a valid amount passed validation and an invalid negative amount was rejected.
+- Frontend browser checks: income and expense submissions succeeded and displayed a success notification.
+- Frontend production build: passed.
+- Docker: Compose configuration, image builds, and runtime checks passed. The backend connected to MongoDB; the frontend and proxied API responded successfully.
+
+Editing and deleting transactions, persistence after refresh or container recreation, API-unavailable handling, loading feedback, and mobile layout have not been verified. See [`project-workflow/04-testing-report.md`](project-workflow/04-testing-report.md) for details.
