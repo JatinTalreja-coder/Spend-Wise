@@ -1,212 +1,334 @@
-# SpendWise
+# SpendWise – Expense Tracker
 
-**Track Smart. Spend Better.**
+### Track Smart. Spend Better.
 
-![SpendWise wallet logo](frontend/public/assets/spendwise-logo.svg)
+SpendWise is a MERN Stack based Expense Tracker web application that helps users manage their income and expenses in one place. It provides a simple dashboard to monitor financial activity, add transactions, and maintain transaction history.
 
-SpendWise is a simple MERN expense tracker for recording income and expenses, organizing transactions by category, and monitoring your current balance.
+---
 
-It can be used to track personal or business income and expenses, helping reduce reliance on handwritten records.
+## Project Overview
+
+SpendWise is developed using the MERN Stack (MongoDB, Express.js, React.js and Node.js).
+
+The application allows users to record income and expenses, view their current balance, and manage their transactions through a user-friendly interface.
 
 ## Features
 
-- Dashboard with total income, total expenses, and current balance
-- Create, edit, and delete transactions
-- Transaction history with title, amount, category, type, and date
-- Required-field, positive-amount, transaction-type, and date validation
-- Responsive layout with visible API error messages
+- **Dashboard:** Displays total income, total expenses and current balance.
+- **Add Transactions:** Add income or expense transactions.
+- **Transaction History:** View previously added transactions.
+- **Edit Transactions:** Update existing transaction details.
+- **Delete Transactions:** Remove unwanted transactions.
+- **Input Validation:** Prevents invalid transaction data.
+- **Success and Error Messages:** Provides feedback after user actions.
+- **Loading Feedback:** Displays a saving state while submitting transactions.
+- **Database Persistence:** Stores transaction data in MongoDB.
 
-## Technologies
+## Technologies Used
 
-- MongoDB and Mongoose
-- Node.js and Express
-- React and Vite
-- Axios
-- CSS
+| Technology   | Purpose                             |
+| ------------ | ----------------------------------- |
+| MongoDB      | Database                            |
+| Express.js   | Backend framework                   |
+| React.js     | Frontend library                    |
+| Node.js      | JavaScript runtime                  |
+| Vite         | Frontend development and build tool |
+| Axios        | API communication                   |
+| Mongoose     | MongoDB object modelling            |
+| Docker       | Containerization                    |
+| Git & GitHub | Version control                     |
 
-## Run with Docker
-
-### Prerequisites
-
-- Docker Desktop (Windows or macOS), or Docker Engine with the Docker Compose plugin (Linux)
-- Docker Compose v2 (`docker compose` commands)
-- Docker must be running
-
-No separate Node.js or MongoDB installation is needed for this option.
-
-### Build and start
-
-From the project root, run:
-
-```powershell
-docker compose up --build -d
-```
-
-The first build downloads the required base images and can take a few minutes. Compose starts the frontend, backend, and a local MongoDB container. It uses `mongodb://mongodb:27017/spendwise` for the backend connection; `mongodb` is the Compose service name. These Docker settings do not read or overwrite `backend/.env` or `frontend/.env`.
-
-### Open the application and API
-
-- Frontend: <http://localhost:8080>
-- Backend health check: <http://localhost:8080/api/health>
-- Backend API: use the `/api/transactions` endpoints through `http://localhost:8080`
-
-The frontend's Nginx server forwards `/api` requests to the backend over the private Compose network. The backend and MongoDB ports are not published to your computer; MongoDB is only reachable by the other Compose services.
-
-### Check containers and logs
-
-```powershell
-docker compose ps
-docker compose logs backend
-docker compose logs mongodb
-docker compose logs frontend
-```
-
-Add `-f` to a logs command to follow new log messages, for example `docker compose logs -f backend`. The backend log should report `Connected to MongoDB.` after startup.
-
-### Stop the application and keep its data
-
-```powershell
-docker compose down
-```
-
-This stops and removes the containers but keeps MongoDB's data in the named `mongodb_data` volume. Starting the app again with `docker compose up -d` reuses that data. To intentionally remove the saved database as well, run `docker compose down -v`; this permanently deletes the MongoDB data volume.
-
-## Project structure
+## Project Structure
 
 ```text
 SpendWise/
-├── .gitignore
-├── docker-compose.yml
-├── package-lock.json
+│
 ├── backend/
-│   ├── .dockerignore
-│   ├── .env.example
-│   ├── Dockerfile
-│   ├── models/                 # Mongoose transaction schema
-│   ├── routes/                 # Transaction CRUD API
-│   ├── utils/                  # Input validation and tests
-│   ├── package.json
-│   ├── package-lock.json
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── tests/
 │   ├── server.js
-│   └── server.test.js
+│   └── package.json
+│
 ├── frontend/
-│   ├── .dockerignore
-│   ├── Dockerfile
-│   ├── nginx.conf              # Serves the app and proxies /api to the backend
-│   ├── public/assets/          # SpendWise logo
-│   ├── index.html
+│   ├── public/
 │   ├── src/
-│   │   ├── api/                # Axios API calls
-│   │   ├── components/         # Summary, form, and history
-│   │   ├── App.jsx
-│   │   └── styles.css
-│   ├── package.json
-│   ├── package-lock.json
-│   └── vite.config.js
+│   │   ├── components/
+│   │   └── ...
+│   └── package.json
+│
 ├── project-workflow/
 │   ├── 01-project-plan.md
 │   ├── 02-development-log.md
 │   ├── 03-code0-usage.md
 │   ├── 04-testing-report.md
 │   └── 05-verification-checklist.md
+│
+├── docker-compose.yml
+├── .gitignore
 └── README.md
 ```
 
-## Requirements
+## Installation and Setup
 
-- Node.js 20.19 or newer with npm
-- MongoDB running locally, or a MongoDB connection URI you can access
+### Prerequisites
 
-## Installation
+Make sure the following tools are installed:
 
-Open two terminals from the project root.
+- Node.js
+- npm
+- Git
+- Docker Desktop
 
-### Backend and MongoDB configuration
+### Option 1: Run using Docker (Recommended)
 
-```powershell
+**Step 1: Clone the repository**
+
+```bash
+git clone https://github.com/JatinTalreja-coder/Spend-Wise.git
+```
+
+**Step 2: Open the project folder**
+
+```bash
+cd Spend-Wise
+```
+
+**Step 3: Build and start the containers**
+
+```bash
+docker compose up --build -d
+```
+
+**Step 4: Open the application**
+
+Visit:
+
+http://localhost:8080
+
+**Step 5: Check running containers**
+
+```bash
+docker compose ps
+```
+
+**Step 6: View application logs**
+
+```bash
+docker compose logs --tail=50
+```
+
+**Step 7: Stop the application**
+
+```bash
+docker compose down
+```
+
+Note: Stopping containers with `docker compose down` does not remove the persisted MongoDB volume.
+
+### Option 2: Run Locally
+
+The project contains separate frontend and backend applications.
+
+Install dependencies in each folder:
+
+**Backend:**
+
+```bash
 cd backend
-npm.cmd install
-Copy-Item .env.example .env
+npm install
 ```
 
-Edit `backend/.env` and set `MONGODB_URI` to your own MongoDB connection string. For a local MongoDB server, the example value is:
+**Frontend:**
 
-```text
-MONGODB_URI=mongodb://127.0.0.1:27017/spendwise
-```
-
-Keep `.env` private; do not commit or share credentials.
-
-Start the API from the `backend/` directory:
-
-```powershell
-npm.cmd run dev
-```
-
-The API uses port `5000` by default. Its health check is at `http://localhost:5000/api/health`.
-
-### Frontend
-
-In the second terminal:
-
-```powershell
+```bash
 cd frontend
-npm.cmd install
-npm.cmd run dev
+npm install
 ```
 
-Open the local URL printed by Vite (by default `http://localhost:5173`). The frontend calls `http://localhost:5000/api` by default. To use a different API base URL, create `frontend/.env` with:
+Configure the MongoDB connection and frontend API URL using the environment variable names expected by the existing backend and frontend configuration.
 
-```text
-VITE_API_URL=http://localhost:5000/api
+Start the backend:
+
+```bash
+cd backend
+npm run dev
 ```
 
-## Available commands
+Start the frontend in another terminal:
 
-Run these commands from their respective directories:
+```bash
+cd frontend
+npm run dev
+```
 
-| Directory | Command | Purpose |
-|---|---|---|
-| `backend/` | `npm.cmd run dev` | Start the API with automatic restart |
-| `backend/` | `npm.cmd start` | Start the API |
-| `backend/` | `npm.cmd test` | Run backend validation and route tests |
-| `frontend/` | `npm.cmd run dev` | Start the Vite development server |
-| `frontend/` | `npm.cmd run build` | Create the frontend production build |
+Use the local frontend URL displayed by Vite in the terminal.
 
-## API endpoints
+## Application Screenshots
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/transactions` | List transactions |
-| POST | `/api/transactions` | Create a transaction |
-| PUT | `/api/transactions/:id` | Update a transaction |
-| DELETE | `/api/transactions/:id` | Delete a transaction |
+### 1. Dashboard
 
-Transactions use `title`, `amount`, `type` (`income` or `expense`), `category`, and `date`.
+The dashboard displays the total income, total expenses and current balance.
 
-## Screenshots
+![SpendWise Dashboard](Screenshots/Dashboard.png)
 
-These are placeholders only; no screenshots have been captured or added yet.
+### 2. Transaction History
 
-- **Dashboard:** Pending — `project-workflow/evidence/dashboard.png`
-- **Transaction history:** Pending — `project-workflow/evidence/transaction-history.png`
+View and manage your previously added income and expense transactions.
 
-## Code0 contribution
+![SpendWise Transaction History](Screenshots/Transaction%20History.png)
 
-Three Code0 review activities are documented in [`project-workflow/03-code0-usage.md`](project-workflow/03-code0-usage.md):
+### 3. Add Transaction
 
-1. Backend validation and error handling review.
-2. MongoDB Mongoose schema validation review.
-3. React frontend validation and error handling review.
+Add a new income or expense transaction by entering the required details.
 
-In all three activities, Code0 reviewed the existing code and provided findings or recommendations. These were review-only activities; Code0 did not modify source files.
+![SpendWise Add Transaction](Screenshots/Add%20Transaction.png)
 
-## Verification status
+## Backend API
 
-- Backend tests: 4 passed, 0 failed.
-- Mongoose amount validation: a valid amount passed validation and an invalid negative amount was rejected.
-- Frontend browser checks: income and expense submissions succeeded and displayed a success notification.
-- Frontend production build: passed.
-- Docker: Compose configuration, image builds, and runtime checks passed. The backend connected to MongoDB; the frontend and proxied API responded successfully.
+The backend provides REST API functionality for managing transactions.
 
-Editing and deleting transactions, persistence after refresh or container recreation, API-unavailable handling, loading feedback, and mobile layout have not been verified. See [`project-workflow/04-testing-report.md`](project-workflow/04-testing-report.md) for details.
+| Method | Endpoint                | Purpose               |
+| ------ | ----------------------- | --------------------- |
+| GET    | `/api/transactions`     | Retrieve transactions |
+| POST   | `/api/transactions`     | Add a transaction     |
+| PUT    | `/api/transactions/:id` | Update a transaction  |
+| DELETE | `/api/transactions/:id` | Delete a transaction  |
+
+The backend also provides a health-check endpoint.
+
+## Testing and Verification
+
+### Backend Testing
+
+The backend uses Node.js built-in test runner.
+
+Run the complete backend test suite:
+
+```bash
+cd backend
+npm test
+```
+
+**Verified results:**
+
+- Total tests: 4
+- Passed: 4
+- Failed: 0
+
+The existing tests cover transaction validation and normalization, invalid transaction values, and backend health-check responses.
+
+### Mongoose Validation
+
+The Transaction model was independently tested using Mongoose document validation.
+
+- Valid transaction data passed validation.
+- An invalid negative amount was rejected.
+- Validation was performed without saving test documents to MongoDB.
+
+### Frontend Testing
+
+The following functionality was manually tested in the browser:
+
+- Empty required fields were rejected.
+- Zero and negative amounts were rejected.
+- Valid income transactions were added successfully.
+- Valid expense transactions were added successfully.
+- Success notification appeared after adding transactions.
+
+### Docker Verification
+
+- Docker Compose configuration validated successfully.
+- Backend and MongoDB containers reported healthy status.
+- Frontend was accessible at `http://localhost:8080`.
+- Backend API responses were checked successfully.
+- Frontend production build completed successfully.
+
+**Remaining unverified areas:**
+
+- Full browser CRUD testing.
+- Mobile responsiveness.
+- API-unavailable error handling.
+
+## Code0 Contribution
+
+Code0 was used to assist with three development review activities as part of the project workflow.
+
+### Activity 1: Backend Validation and Error Handling Review
+
+Code0 reviewed the existing backend transaction validation utility, transaction routes and Express server.
+
+It provided suggestions regarding:
+
+- Missing transaction amount messages.
+- Invalid amount data types.
+- Transaction type validation.
+- MongoDB validation error handling.
+- Invalid transaction ID handling.
+
+Existing backend tests were independently executed and passed.
+
+### Activity 2: MongoDB Schema Validation Review
+
+Code0 reviewed the existing Mongoose Transaction model.
+
+It confirmed that the model already includes:
+
+- Required field validation.
+- Title and category trimming.
+- Positive amount validation.
+- Income and expense enum validation.
+- Date validation.
+
+Valid and invalid transaction data were independently tested.
+
+### Activity 3: React Frontend Validation and Error Handling Review
+
+Code0 reviewed the React transaction form.
+
+It identified existing functionality for:
+
+- Required fields.
+- Positive amount validation.
+- API error messages.
+- Success notifications.
+- Loading feedback.
+
+It suggested improving the specificity of field validation messages.
+
+The three activities were review-only. Code0 did not modify application source files during these reviews.
+
+More details and actual prompts are available in:
+
+`project-workflow/03-code0-usage.md`
+
+## Project Workflow Documentation
+
+Additional project documentation is available in the `project-workflow` folder:
+
+1. `01-project-plan.md` – Project planning and objectives.
+2. `02-development-log.md` – Development activities and progress.
+3. `03-code0-usage.md` – Code0 assistance and review activities.
+4. `04-testing-report.md` – Testing and verification results.
+5. `05-verification-checklist.md` – Project completion checklist.
+
+## Future Improvements
+
+- User authentication and individual accounts.
+- Monthly expense reports.
+- Data visualization and spending charts.
+- Export transaction history.
+- Improved mobile responsiveness.
+
+## Author
+
+**Jatin Talreja**
+
+GitHub: [JatinTalreja-coder](https://github.com/JatinTalreja-coder)
+
+Project Repository: [SpendWise – Expense Tracker](https://github.com/JatinTalreja-coder/Spend-Wise)
+
+---
+
+_SpendWise – Track Smart. Spend Better._
