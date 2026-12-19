@@ -12,16 +12,31 @@ const dateFormatter = new Intl.DateTimeFormat("en-IN", {
   year: "numeric"
 });
 
+function getDateFilterValue(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
+}
+
 function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [typeFilter, setTypeFilter] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
   const categories = [...new Set(transactions.map((transaction) => transaction.category))]
     .sort((first, second) => first.localeCompare(second));
-  const filteredTransactions = transactions.filter((transaction) => (
-    (!categoryFilter || transaction.category === categoryFilter)
-    && (!typeFilter || transaction.type === typeFilter)
-  ));
-  const hasActiveFilters = Boolean(categoryFilter || typeFilter);
+  const filteredTransactions = transactions.filter((transaction) => {
+    const transactionDate = getDateFilterValue(transaction.date);
+    const dateMatches = (!startDate && !endDate) || (
+      Boolean(transactionDate)
+      && (!startDate || transactionDate >= startDate)
+      && (!endDate || transactionDate <= endDate)
+    );
+
+    return (!categoryFilter || transaction.category === categoryFilter)
+      && (!typeFilter || transaction.type === typeFilter)
+      && dateMatches;
+  });
+  const hasActiveFilters = Boolean(categoryFilter || typeFilter || startDate || endDate);
   const countLabel = hasActiveFilters
     ? `${filteredTransactions.length} of ${transactions.length} ${transactions.length === 1 ? "entry" : "entries"}`
     : `${transactions.length} ${transactions.length === 1 ? "entry" : "entries"}`;
@@ -60,6 +75,24 @@ function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
             <option value="expense">Expense</option>
           </select>
         </label>
+        <label className="filter-control">
+          <span>From date</span>
+          <input
+            type="date"
+            value={startDate}
+            max={endDate || undefined}
+            onChange={(event) => setStartDate(event.target.value)}
+          />
+        </label>
+        <label className="filter-control">
+          <span>To date</span>
+          <input
+            type="date"
+            value={endDate}
+            min={startDate || undefined}
+            onChange={(event) => setEndDate(event.target.value)}
+          />
+        </label>
         {hasActiveFilters && (
           <button
             className="text-button filter-clear"
@@ -67,6 +100,8 @@ function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
             onClick={() => {
               setCategoryFilter("");
               setTypeFilter("");
+              setStartDate("");
+              setEndDate("");
             }}
           >
             Clear filters
