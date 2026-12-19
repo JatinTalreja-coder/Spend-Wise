@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -11,6 +13,19 @@ const dateFormatter = new Intl.DateTimeFormat("en-IN", {
 });
 
 function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [typeFilter, setTypeFilter] = useState("");
+  const categories = [...new Set(transactions.map((transaction) => transaction.category))]
+    .sort((first, second) => first.localeCompare(second));
+  const filteredTransactions = transactions.filter((transaction) => (
+    (!categoryFilter || transaction.category === categoryFilter)
+    && (!typeFilter || transaction.type === typeFilter)
+  ));
+  const hasActiveFilters = Boolean(categoryFilter || typeFilter);
+  const countLabel = hasActiveFilters
+    ? `${filteredTransactions.length} of ${transactions.length} ${transactions.length === 1 ? "entry" : "entries"}`
+    : `${transactions.length} ${transactions.length === 1 ? "entry" : "entries"}`;
+
   return (
     <section className="panel history-panel">
       <div className="panel-heading history-heading">
@@ -18,7 +33,45 @@ function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
           <p className="eyebrow">YOUR ACTIVITY</p>
           <h2>Recent transactions</h2>
         </div>
-        <span className="transaction-count">{transactions.length} {transactions.length === 1 ? "entry" : "entries"}</span>
+        <span className="transaction-count">{countLabel}</span>
+      </div>
+
+      <div className="transaction-filters" role="group" aria-label="Filter transactions">
+        <label className="filter-control">
+          <span>Category</span>
+          <select
+            value={categoryFilter}
+            onChange={(event) => setCategoryFilter(event.target.value)}
+          >
+            <option value="">All categories</option>
+            {categories.map((category) => (
+              <option key={category} value={category}>{category}</option>
+            ))}
+          </select>
+        </label>
+        <label className="filter-control">
+          <span>Type</span>
+          <select
+            value={typeFilter}
+            onChange={(event) => setTypeFilter(event.target.value)}
+          >
+            <option value="">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+        </label>
+        {hasActiveFilters && (
+          <button
+            className="text-button filter-clear"
+            type="button"
+            onClick={() => {
+              setCategoryFilter("");
+              setTypeFilter("");
+            }}
+          >
+            Clear filters
+          </button>
+        )}
       </div>
 
       {transactions.length === 0 ? (
@@ -26,6 +79,11 @@ function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
           <span className="empty-icon" aria-hidden="true">↗</span>
           <h3>Your story starts here</h3>
           <p>Add your first income or expense to see it in your history.</p>
+        </div>
+      ) : filteredTransactions.length === 0 ? (
+        <div className="empty-state">
+          <h3>No matching transactions</h3>
+          <p>Try changing or clearing the selected filters.</p>
         </div>
       ) : (
         <div className="table-scroll">
@@ -41,7 +99,7 @@ function TransactionList({ transactions, onEdit, onDelete, deletingId }) {
               </tr>
             </thead>
             <tbody>
-              {transactions.map((transaction) => (
+              {filteredTransactions.map((transaction) => (
                 <tr key={transaction._id}>
                   <td>
                     <div className="transaction-name">
