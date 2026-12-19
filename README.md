@@ -75,22 +75,26 @@ This stops and removes the containers but keeps MongoDB's data in the named `mon
 
 ```text
 SpendWise/
+├── .gitignore
 ├── docker-compose.yml
+├── package-lock.json
 ├── backend/
 │   ├── .dockerignore
+│   ├── .env.example
 │   ├── Dockerfile
 │   ├── models/                 # Mongoose transaction schema
 │   ├── routes/                 # Transaction CRUD API
 │   ├── utils/                  # Input validation and tests
-│   ├── .env.example
 │   ├── package.json
 │   ├── package-lock.json
-│   └── server.js
+│   ├── server.js
+│   └── server.test.js
 ├── frontend/
 │   ├── .dockerignore
 │   ├── Dockerfile
 │   ├── nginx.conf              # Serves the app and proxies /api to the backend
 │   ├── public/assets/          # SpendWise logo
+│   ├── index.html
 │   ├── src/
 │   │   ├── api/                # Axios API calls
 │   │   ├── components/         # Summary, form, and history
@@ -182,17 +186,21 @@ Transactions use `title`, `amount`, `type` (`income` or `expense`), `category`, 
 
 ## Screenshots
 
-Add your own screenshots after running and verifying the application:
+These are placeholders only; no screenshots have been captured or added yet.
 
-- **Dashboard:** `![SpendWise dashboard](project-workflow/evidence/dashboard.png)`
-- **Transaction history:** `![SpendWise transaction history](project-workflow/evidence/transaction-history.png)`
-
-The evidence folder and screenshots are placeholders; no application screenshots are included yet.
+- **Dashboard:** Pending — `project-workflow/evidence/dashboard.png`
+- **Transaction history:** Pending — `project-workflow/evidence/transaction-history.png`
 
 ## Code0 contribution
 
-The Code0 activities have **not** been performed on your behalf. The guide in [`project-workflow/03-code0-usage.md`](project-workflow/03-code0-usage.md) contains four suggested activities, prompts, verification steps, and blank result templates. Complete the activities yourself using the Code0 VS Code extension, capture genuine evidence, and then fill in the activity results. Do not report unperformed activities as completed.
+Three Code0 review activities have been completed and documented in [`project-workflow/03-code0-usage.md`](project-workflow/03-code0-usage.md):
+
+1. Backend validation and error handling review.
+2. MongoDB Mongoose schema validation review.
+3. React frontend validation and error handling review.
+
+These were review-only activities. Code0 did not modify application source files. The activity guide distinguishes completed checks from checks that have not yet been performed. No Code0 screenshots have been added.
 
 ## Verification status
 
-Automated checks and manual MongoDB/browser checks must be run in your environment. See [`project-workflow/04-testing-report.md`](project-workflow/04-testing-report.md) for the actual recorded status; do not treat pending checks as passing.
+The backend tests and frontend production build pass. Docker Compose configuration and image builds succeeded; the running backend connected to MongoDB, and the frontend and proxied API responded successfully. Specific browser form checks are recorded in [`project-workflow/04-testing-report.md`](project-workflow/04-testing-report.md). Full browser CRUD, API-unavailable behavior, mobile layout, and MongoDB data persistence across container recreation have not been verified.

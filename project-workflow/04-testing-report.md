@@ -1,30 +1,35 @@
 # Testing Report
 
-## Automated checks
-
-Record each command only after it has actually been run:
+## Automated and build checks
 
 | Check | Command | Result |
 |---|---|---|
-| Backend validation and route tests | `npm.cmd test` from `backend/` | Passed: 4 tests, 0 failures; transaction validation plus health and JSON 404 responses. |
+| Backend tests | `npm.cmd test` from `backend/` | Passed: 4 tests, 0 failures. |
 | Frontend production build | `npm.cmd run build` from `frontend/` | Passed: Vite production build completed. |
-| Backend dependency audit | `npm.cmd audit` from `backend/` | Passed: 0 vulnerabilities after updating Mongoose and using Node's built-in watch mode. |
-| Frontend dependency audit | `npm.cmd audit` from `frontend/` | Passed: 0 vulnerabilities. |
+| Compose configuration | `docker compose config -q` | Passed. |
+| Docker image build | `docker compose build` | Passed for frontend and backend; frontend Vite build completed in the image build. |
 
-## Manual checks
+## Docker runtime checks
 
-These require a local MongoDB instance and browser and are not claimed as completed:
+- All three Compose services started. MongoDB and the backend reported healthy; the frontend container was running.
+- Backend logs confirmed `Connected to MongoDB.`
+- Frontend request to `http://localhost:8080/` returned HTTP 200.
+- Proxied `http://localhost:8080/api/health` returned `{"status":"ok"}`.
+- Proxied `GET /api/transactions` returned successfully with 0 entries at the time of this check.
 
-- [ ] MongoDB-backed API checks could not be run here; no local `mongod` executable was found.
-- [ ] Start MongoDB and the API using the setup instructions.
-- [ ] Load the dashboard and check initial totals and empty history.
-- [ ] Create income and expense transactions; check totals and displayed values.
-- [ ] Edit a transaction and confirm the updated values persist after refresh.
-- [ ] Delete a transaction and confirm it is removed after refresh.
-- [ ] Try missing fields and non-positive amounts and confirm clear errors.
-- [ ] Stop the API and confirm the frontend displays a useful error.
-- [ ] Check the interface on a narrow/mobile viewport.
+## Browser checks
 
-## Test evidence
+The following Activity 3 form checks were manually reported and are documented in `03-code0-usage.md`:
 
-Add dated commands, actual results, and any screenshots here after performing the checks. Do not mark checks complete based on code inspection alone.
+- Empty category and date fields were rejected by browser validation.
+- Amounts of 0 and below 0 were rejected by the form's 0.01 minimum.
+- An income transaction and an expense transaction were submitted successfully.
+- A success notification appeared after successful submissions.
+
+## Not yet verified
+
+- Editing or deleting transactions and confirming persistence after refresh.
+- API-unavailable errors, Retry behavior, or loading feedback.
+- Mobile/narrow-screen layout.
+- MongoDB data persistence across container recreation.
+- Screenshot evidence; no screenshots have been added.

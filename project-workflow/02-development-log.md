@@ -10,8 +10,14 @@
 
 ## Verification record
 
-The checks actually run and their outcomes are recorded in `04-testing-report.md`. MongoDB-backed API and browser checks still require the user’s local environment and should be recorded only after they are performed.
+The backend test suite passed all four tests, and the frontend production build completed successfully. Docker Compose configuration and image builds succeeded. The three services started; MongoDB and the backend reported healthy, the backend log confirmed its MongoDB connection, and the frontend and proxied API returned successful responses. See `04-testing-report.md` for the individual checks and the browser tests that remain incomplete.
 
 ## Code0 record
 
-No Code0 tasks were performed by the project developer. Record actual Code0 prompts, assistance, evidence, and outcomes in `03-code0-usage.md` after completing each activity yourself.
+Three Code0 review activities were completed and documented in `03-code0-usage.md`:
+
+- Backend validation and error handling review.
+- MongoDB Mongoose schema validation review.
+- React frontend validation and error handling review.
+
+These activities reviewed existing behavior and proposed improvements; Code0 did not modify application source files. The guide records the prompts, assistance, and verification outcomes, including checks that remain untested.

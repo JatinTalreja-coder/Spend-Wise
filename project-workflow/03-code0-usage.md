@@ -180,12 +180,20 @@ Code0 reviewed the React transaction form and identified one minor usability imp
 
 I manually tested the transaction form in the browser.
 
-Test results:
+**Features tested:**
 
 - Empty category and date fields were rejected by browser validation.
 - An amount of 0 and negative amounts were rejected because the minimum amount is 0.01.
-- The existing frontend validation successfully prevented invalid input.
+- Successfully submitted an income transaction and an expense transaction.
+- The success notification appeared after successful submissions.
 
-The browser displayed its built-in validation messages for these cases.
+The browser displayed its built-in validation messages for the invalid form cases.
 
-Further testing of success notifications, API error handling and loading feedback is documented separately.
+**Features not yet tested:**
+
+- API-unavailable error handling and the Retry behavior.
+- Loading feedback while submitting.
+- Editing and deleting transactions, including persistence after refresh.
+- Mobile or narrow-screen layout.
+
+**Code0 changes:** None. This was a review-only activity; Code0 did not modify application source files.
