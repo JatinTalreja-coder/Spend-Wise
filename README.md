@@ -24,11 +24,61 @@ It can be used to track personal or business income and expenses, helping reduce
 - Axios
 - CSS
 
+## Run with Docker
+
+### Prerequisites
+
+- Docker Desktop (Windows or macOS), or Docker Engine with the Docker Compose plugin (Linux)
+- Docker Compose v2 (`docker compose` commands)
+- Docker must be running
+
+No separate Node.js or MongoDB installation is needed for this option.
+
+### Build and start
+
+From the project root, run:
+
+```powershell
+docker compose up --build -d
+```
+
+The first build downloads the required base images and can take a few minutes. Compose starts the frontend, backend, and a local MongoDB container. It uses `mongodb://mongodb:27017/spendwise` for the backend connection; `mongodb` is the Compose service name. These Docker settings do not read or overwrite `backend/.env` or `frontend/.env`.
+
+### Open the application and API
+
+- Frontend: <http://localhost:8080>
+- Backend health check: <http://localhost:8080/api/health>
+- Backend API: use the `/api/transactions` endpoints through `http://localhost:8080`
+
+The frontend's Nginx server forwards `/api` requests to the backend over the private Compose network. The backend and MongoDB ports are not published to your computer; MongoDB is only reachable by the other Compose services.
+
+### Check containers and logs
+
+```powershell
+docker compose ps
+docker compose logs backend
+docker compose logs mongodb
+docker compose logs frontend
+```
+
+Add `-f` to a logs command to follow new log messages, for example `docker compose logs -f backend`. The backend log should report `Connected to MongoDB.` after startup.
+
+### Stop the application and keep its data
+
+```powershell
+docker compose down
+```
+
+This stops and removes the containers but keeps MongoDB's data in the named `mongodb_data` volume. Starting the app again with `docker compose up -d` reuses that data. To intentionally remove the saved database as well, run `docker compose down -v`; this permanently deletes the MongoDB data volume.
+
 ## Project structure
 
 ```text
 SpendWise/
+├── docker-compose.yml
 ├── backend/
+│   ├── .dockerignore
+│   ├── Dockerfile
 │   ├── models/                 # Mongoose transaction schema
 │   ├── routes/                 # Transaction CRUD API
 │   ├── utils/                  # Input validation and tests
@@ -37,6 +87,9 @@ SpendWise/
 │   ├── package-lock.json
 │   └── server.js
 ├── frontend/
+│   ├── .dockerignore
+│   ├── Dockerfile
+│   ├── nginx.conf              # Serves the app and proxies /api to the backend
 │   ├── public/assets/          # SpendWise logo
 │   ├── src/
 │   │   ├── api/                # Axios API calls
